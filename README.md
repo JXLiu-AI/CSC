@@ -14,6 +14,11 @@ adaptive attacks. Reported values in `configs/targets.json` are comparison
 targets, not outputs. Read the [verification status](docs/reproduction.md)
 before citing a reproduction.
 
+**Full-split checks:** CIFAR-10 matches the paper (80.60% clean, 66.09%
+robust). DTD and OxfordPets match the original code under the tested
+settings, but not every Table 1 value. Nine other splits have data checks
+only.
+
 ## Install
 
 Use Linux x86-64, one NVIDIA GPU, a CUDA 11.8 compatible driver, Git and Conda.
