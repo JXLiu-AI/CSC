@@ -23,12 +23,15 @@
 This archive uses the reference configuration, an RTX 3090, and a separate
 process per split. Percentages are clean / robust. The reference script is
 run separately, not imported into the packaged implementation. A dash means
-a result has not yet been verified.
+a result has not yet been verified. The [reference log summary](../evidence/reference.json)
+contains the source and log checksums and the four reported top-1 values.
+The original logs use the historical label `ttc` for the **defended CSC**
+scores. This does not denote a run of the TTC baseline.
 
 | Dataset | Images | Packaged CSC | Reference script | Table 1 |
 |:--|--:|:--|:--|:--|
 | DTD | 1880 | 35.85 / 31.54 | 35.85 / 31.54 | 35.85 / 31.60 |
-| OxfordPets | 3669 | 87.52 / 79.12 | - | 86.86 / 79.61 |
+| OxfordPets | 3669 | 87.52 / 79.12 | 87.52 / 79.12 | 86.86 / 79.61 |
 
 For DTD, 593 of 1,880 adversarial predictions were correct. The paper's
 31.60% corresponds to 594. The discrepancy is also present in the unmodified

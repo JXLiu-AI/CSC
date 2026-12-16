@@ -1,0 +1,41 @@
+{
+  "description": "Separate single-dataset invocations of the unmodified research script. Original logs are not distributed because they contain private paths.",
+  "script_sha256": "15d40d848a97538e28fedfaf3c0b8e88c1bc614efd112b2ef7762810c4006002",
+  "utils_sha256": "f4efd04e491c4b46e9b5bef61861c7aedf699a453a0bd464c10a04c5d454d3d7",
+  "protocol": "configs/table1.json",
+  "runs": [
+    {
+      "dataset": "dtd",
+      "kind": "side-by-side",
+      "log_sha256": "09d2a0f332dff8019b3da616c1b95a2ef9fe491db9bc0683ea5cbf78bbdb59d8",
+      "percent": {
+        "clean_mv": 35.59,
+        "clean": 35.85,
+        "robust_mv": 18.35,
+        "robust": 31.54
+      }
+    },
+    {
+      "dataset": "oxfordpet",
+      "kind": "side-by-side",
+      "log_sha256": "9afdc75bcfb3cd0ce2a613dff137bbd60a8a2481457166575dbed80439095070",
+      "percent": {
+        "clean_mv": 85.96,
+        "clean": 87.52,
+        "robust_mv": 48.08,
+        "robust": 79.12
+      }
+    },
+    {
+      "dataset": "cifar10",
+      "kind": "historical",
+      "log_sha256": "320fec08581caa10c01a4c46dadbbc547efc0efbb2e5c60b7d55d2d9b61f4aa3",
+      "percent": {
+        "clean_mv": 80.66,
+        "clean": 80.6,
+        "robust_mv": 52.8,
+        "robust": 66.09
+      }
+    }
+  ]
+}
