@@ -60,7 +60,22 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.archive:
         install(args.archive)
+    elif all((TTC / relative).is_file() for relative, _ in manifest()):
+        verify()
     else:
-        with urllib.request.urlopen(URL, timeout=90) as resp:
-            install(io.BytesIO(resp.read()))
+        # Some networks serve the branch ZIP but time out on a commit ZIP.
+        # Both downloads must match the exact same allowlisted file hashes.
+        for url in (URL, URL.replace(REVISION, "refs/heads/main")):
+            try:
+                with urllib.request.urlopen(url, timeout=25) as resp:
+                    archive = io.BytesIO(resp.read())
+                if not zipfile.is_zipfile(archive):
+                    raise zipfile.BadZipFile("Invalid download")
+            except (OSError, zipfile.BadZipFile) as err:
+                print(f"Could not download {url}: {err}")
+                continue
+            install(archive)
+            break
+        else:
+            raise SystemExit("Download failed. Use --archive with the pinned TTC ZIP.")
     print("Verified TTC", REVISION)

@@ -18,6 +18,23 @@
   The original executable and RNG state for each paper cell were not archived
   with every score.
 
+## Measured runs
+
+This archive uses the reference configuration, an RTX 3090, and a separate
+process per split. Percentages are clean / robust. The reference script is
+run separately, not imported into the packaged implementation. A dash means
+a result has not yet been verified.
+
+| Dataset | Images | Packaged CSC | Reference script | Table 1 |
+|:--|--:|:--|:--|:--|
+| DTD | 1880 | 35.85 / 31.54 | 35.85 / 31.54 | 35.85 / 31.60 |
+| OxfordPets | 3669 | 87.52 / 79.12 | - | 86.86 / 79.61 |
+
+For DTD, 593 of 1,880 adversarial predictions were correct. The paper's
+31.60% corresponds to 594. The discrepancy is also present in the unmodified
+script under this configuration. We have not recovered the original command
+and data stream for this cell. The archive is not used by the evaluator.
+
 ## Protocol decisions
 
 1. ViT-B/32 in evaluation mode, parameters frozen. Input gradient calculations
@@ -52,6 +69,28 @@ summed-loss implementation, with no implicit division by 1000. Mean logits
 followed by softmax is not generally equal to averaging probabilities.
 This repository preserves the observed executable behavior. Reconcile the
 notation and equations before calling these specifications identical.
+
+## Continuous RNG diagnostic
+
+The historical six-dataset comparison called the model once and evaluated
+these splits in this order. To reproduce that launch pattern, not a guaranteed
+set of scores:
+
+```bash
+python -m csc.sequence --data "$DATA" --output runs/sequence \
+    --datasets cifar10 STL10 ImageNet Caltech101 oxfordpet dtd
+```
+
+The same model and RNG streams are reused across splits. An abbreviated sequence
+is not equivalent. The manifest records the ordered list; `csc.verify` refuses
+to count these runs as independent Table 1 checks. This is an alternative
+diagnostic, not an assertion that Table 1 was collected in this order.
+
+In a one-batch diagnostic with N=32 and seed 1, the first DTD batch had
+87/256 correct robust predictions when run independently and 80/256 when
+preceded by one CIFAR-10 batch in the same process. This demonstrates
+sensitivity to the RNG stream. It does not identify the exact cause of any
+paper discrepancy.
 
 ## Reading the output
 

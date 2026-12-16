@@ -1,0 +1,8 @@
+{"batch": 0, "size": 256, "correct": {"clean_mv": 103, "clean": 102, "robust_mv": 53, "robust": 87}}
+{"batch": 1, "size": 256, "correct": {"clean_mv": 83, "clean": 86, "robust_mv": 46, "robust": 78}}
+{"batch": 2, "size": 256, "correct": {"clean_mv": 87, "clean": 82, "robust_mv": 44, "robust": 74}}
+{"batch": 3, "size": 256, "correct": {"clean_mv": 62, "clean": 65, "robust_mv": 12, "robust": 59}}
+{"batch": 4, "size": 256, "correct": {"clean_mv": 108, "clean": 112, "robust_mv": 74, "robust": 105}}
+{"batch": 5, "size": 256, "correct": {"clean_mv": 83, "clean": 83, "robust_mv": 29, "robust": 63}}
+{"batch": 6, "size": 256, "correct": {"clean_mv": 132, "clean": 135, "robust_mv": 86, "robust": 118}}
+{"batch": 7, "size": 88, "correct": {"clean_mv": 11, "clean": 9, "robust_mv": 1, "robust": 9}}

@@ -118,9 +118,7 @@ def write_new(path, obj):
         stream.write("\n")
 
 
-def evaluate(args, cfg):
-    backend = load_backend()
-    model, prompt, token = initialize(backend, cfg.seed, args.checkpoint)
+def evaluate(args, cfg, backend, model, prompt, token):
     paths = SimpleNamespace(
         root=str(args.data),
         imagenet_root=str(args.data / "ImageNet"),
@@ -149,6 +147,7 @@ def evaluate(args, cfg):
         config=vars(cfg),
         expected=len(dataset),
         limit_batches=args.limit_batches,
+        sequence=getattr(args, "sequence", None),
         ttc=REVISION,
         checkpoint_sha256=CLIP_SHA,
         python=sys.version.split()[0],
@@ -233,7 +232,8 @@ def main():
     args.output = args.output.resolve()
     args.checkpoint = args.checkpoint.resolve(strict=True)
     args.output.mkdir(parents=True, exist_ok=False)
-    evaluate(args, cfg)
+    backend = load_backend()
+    evaluate(args, cfg, backend, *initialize(backend, cfg.seed, args.checkpoint))
 
 
 if __name__ == "__main__":

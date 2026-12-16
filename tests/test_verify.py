@@ -49,6 +49,21 @@ class TestVerification(unittest.TestCase):
     def test_complete_but_mismatched(self):
         self.assertFalse(v.matches(self.run_check(), v.TARGETS[self.name]))
 
+    def test_archive_rejects_different_inputs(self):
+        import shutil
+        from csc.compare import compare
+
+        self.run_check()
+        archive = self.folder / "archive"
+        archive.mkdir()
+        for filename in ("manifest.json", "result.json", "batches.jsonl"):
+            shutil.copy(self.folder / filename, archive)
+        self.assertEqual(compare(self.folder, archive, self.name), self.run_check())
+        self.result["inputs_sha256"] = "1" * 64
+        self.run_check()
+        with self.assertRaisesRegex(ValueError, "inputs_sha256"):
+            compare(self.folder, archive, self.name)
+
     def test_rounded_comparison(self):
         self.assertTrue(v.matches([80.6, 66.09], [80.60, 66.09]))
         self.assertFalse(v.matches([80.6, 66.08], [80.60, 66.09]))
@@ -70,6 +85,11 @@ class TestVerification(unittest.TestCase):
 
     def test_smoke(self):
         self.meta["limit_batches"] = 1
+        with self.assertRaises(ValueError):
+            self.run_check()
+
+    def test_continuous(self):
+        self.meta["sequence"] = ["cifar10", "dtd"]
         with self.assertRaises(ValueError):
             self.run_check()
 

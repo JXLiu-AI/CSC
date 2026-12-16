@@ -55,7 +55,15 @@ The comparison checks **10,000 images**, targeting **80.60% clean / 66.09%
 robust**. An exit code of 1 from the verifier means a mismatch, missing data,
 or an invalid run. The command never searches for a seed that matches.
 
-For a quick smoke test only:
+For a GPU regression test against the four first-batch CIFAR-10 counts on the
+reference setup (not a paper accuracy check):
+
+```bash
+CSC_TEST_DATA="$DATA" python -m unittest discover -s tests -p test_gpu.py -v
+```
+
+Set `CSC_TEST_CHECKPOINT` for a nondefault checkpoint. For an unscored smoke
+test that keeps the run files:
 
 ```bash
 python -m csc.evaluate --dataset cifar10 --data "$DATA" --limit-batches 1 --output runs/smoke
@@ -74,6 +82,21 @@ or `--checkpoint /path/to/ViT-B-32.pt` to override the checkpoint location.
 Each folder contains the run manifest, per-batch integer counts and a final
 JSON result. A partial run has no valid final result. Never combine shuffled
 or limited runs with reference results.
+
+## Distinguish paper agreement from run agreement
+
+The [run archive](evidence/rtx3090) holds measured counts and input digests,
+not predictions or images. The commands answer different questions:
+
+```bash
+python -m csc.verify runs/full --datasets dtd oxfordpet
+python -m csc.compare runs/full --datasets dtd oxfordpet
+```
+
+The first checks two-decimal paper values. The second checks independently
+generated runs against archived input streams and per-batch counts. A match
+to the archive can still differ from the paper. The six-dataset continuous
+RNG [diagnostic](docs/reproduction.md#continuous-rng-diagnostic) is separate.
 
 ## Implementation
 

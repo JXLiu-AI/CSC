@@ -1,0 +1,43 @@
+{
+  "dataset": "oxfordpet",
+  "config": {
+    "seed": 1,
+    "batch_size": 256,
+    "num_workers": 32,
+    "attack": "pgd",
+    "test_eps": 1,
+    "test_steps": 10,
+    "test_step_size": 1,
+    "ttc_eps": 4,
+    "ttc_steps": 2,
+    "ttc_step_size": 1,
+    "tau_thres": 0.2,
+    "beta": 2,
+    "lambda_cm": 5000,
+    "views": 32,
+    "sigma": 8,
+    "margin_threshold": 1,
+    "shuffle": false
+  },
+  "expected": 3669,
+  "limit_batches": null,
+  "ttc": "793fbff69cd7b63881e761e9a73a38e76b3ce5bf",
+  "checkpoint_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "python": "3.11.11",
+  "torch": "2.0.1",
+  "cuda": "11.8",
+  "cudnn": 8700,
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torchvision": "0.15.2",
+  "numpy": "1.26.0",
+  "prompts_sha256": "b16b4cd24bf726f57e21045b002c6817d195f88edb021b9365ff5ca68a7433b3",
+  "sources": {
+    "__init__.py": "bf6bfa39c366ed660fbba81084e78c56876733107c15861f8126e2641607e2bb",
+    "data.py": "25b6d991cb014a0dfa490eaf4445a5e5c6b8e906da4d7a59ad2178402936883e",
+    "defense.py": "5e35b7b7d17c3b7c93e501a22dbec1800e3783cfcede4522ac8ac40b742dfa85",
+    "dependencies.py": "0dfb21c2a695fb198b173f6de2f0e11e8875a154cd23f5406eb5d10f1c86225a",
+    "evaluate.py": "09aa5a03fb08fac4bc3b861a2278370be9a11b87548adae2cfe1b96bfaffd99c",
+    "inspect_data.py": "1f43304f1fab6b0c8a416ff815bdebcdfeb0f5bec1f9f3620b9af6e07992a715",
+    "views.py": "226410738f3fae9068022cb0c961b26ca6675fe0dc1b30dbc5dd8ce0439d42de"
+  }
+}

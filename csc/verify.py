@@ -29,6 +29,7 @@ def verify_run(folder, name):
     n = split["count"]
     require(meta["dataset"] == name, "wrong dataset")
     require(meta["limit_batches"] is None, "limited run")
+    require(meta.get("sequence") is None, "continuous RNG stream, not a standalone run")
     require(meta["config"] == CONFIG, "non-reference configuration")
     require(meta["expected"] == n, "wrong split")
     require(meta["prompts_sha256"] == split["prompts_sha256"], "wrong prompts")
