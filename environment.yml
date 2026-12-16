@@ -1,0 +1,28 @@
+name: csc
+channels:
+  - pytorch
+  - nvidia
+  - defaults
+dependencies:
+  - python=3.11.11
+  - pip
+  - pytorch=2.0.1=py3.11_cuda11.8_cudnn8.7.0_0
+  - pytorch-cuda=11.8
+  - torchvision=0.15.2=py311_cu118
+  - mkl=2023.1.0
+  - numpy=1.26.0
+  - pillow=11.1.0
+  - h5py=3.12.1
+  - setuptools=72.1.0
+  - pip:
+      - packaging==24.2
+      - ftfy==5.8
+      - wcwidth==0.2.5
+      - regex==2024.11.6
+      - tqdm==4.67.1
+      - einops==0.8.1
+      - scipy==1.15.1
+      - pycountry==24.6.1
+      - requests==2.32.3
+      - gdown==5.2.0
+      - git+https://github.com/fra31/auto-attack.git@a39220048b3c9f2cca9a4d3a54604793c68eca7e

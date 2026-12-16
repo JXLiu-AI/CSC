@@ -1,0 +1,63 @@
+{
+  "cifar10": {
+    "count": 10000,
+    "classes": 10,
+    "prompts_sha256": "041487d5457f1d5472da20c01d9d96b151bc5aebf323cc596c2579b03ae75719"
+  },
+  "STL10": {
+    "count": 8000,
+    "classes": 10,
+    "prompts_sha256": "fc90724c037957f5060a14eaa93147c901abaddd41356c0836c794a64c4b9fab"
+  },
+  "ImageNet": {
+    "count": 49950,
+    "classes": 999,
+    "prompts_sha256": "e0c836dd398d7a8a20dc2f07080b56dc51ff2ca7d0b5def1f0906482a81fc3e8"
+  },
+  "Caltech101": {
+    "count": 8677,
+    "classes": 101,
+    "prompts_sha256": "c9c18adf29e9b3024276a68c44fd158e566ed61e9b461f2d611fd150427ec549"
+  },
+  "Caltech256": {
+    "count": 30607,
+    "classes": 257,
+    "prompts_sha256": "28a1955b22c77d50d6e111ffb17c08426fe86c7ea311ca2bb29639fe3198371d"
+  },
+  "oxfordpet": {
+    "count": 3669,
+    "classes": 37,
+    "prompts_sha256": "b16b4cd24bf726f57e21045b002c6817d195f88edb021b9365ff5ca68a7433b3"
+  },
+  "flowers102": {
+    "count": 6149,
+    "classes": 102,
+    "prompts_sha256": "804bc550ff545ffa654e09205fc300f667d2a78881068564c80f01a9b0239978"
+  },
+  "fgvc_aircraft": {
+    "count": 3333,
+    "classes": 100,
+    "prompts_sha256": "f6bbb6a6804c0972b6aec3522361abcf8c39e79d88cc40b5308b483a42138a2e"
+  },
+  "SUN397": {
+    "count": 108754,
+    "classes": 397,
+    "prompts_sha256": "b34909f459b6fa57f56a8e286b0de01174d24688f25906cad1dd51b7ad17cbfe",
+    "file_order_sha256": "846672db30f15ee648f251c53b007a750488593a0dd13e3c5af03db64b48fcfd"
+  },
+  "Country211": {
+    "count": 21100,
+    "classes": 211,
+    "prompts_sha256": "1882f7a6e9e2323dceb4c2bccdc3f1077a8412f5b226638fa5c4360bb341c743"
+  },
+  "Food101": {
+    "count": 25250,
+    "classes": 101,
+    "prompts_sha256": "4347606cb94d9f9c57aee31639dd281dabcf90932ec8a834eef11639d2f220b2"
+  },
+  "dtd": {
+    "count": 1880,
+    "classes": 47,
+    "prompts_sha256": "3fcd3e11a73d6a28eb44527141aa46680fd6905e9561dd4e4b30079a17e59c94"
+  }
+}

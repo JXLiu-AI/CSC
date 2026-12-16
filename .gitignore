@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.pt
+*.pth
+*.zip
+*.tar*
+*.key
+*.pem
+.env*
+.DS_Store
+data/
+runs/
+external/
+.pytest_cache/
+.cache/

@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "batch_size": 256,
+  "num_workers": 32,
+  "attack": "pgd",
+  "test_eps": 1,
+  "test_steps": 10,
+  "test_step_size": 1,
+  "ttc_eps": 4,
+  "ttc_steps": 2,
+  "ttc_step_size": 1,
+  "tau_thres": 0.2,
+  "beta": 2,
+  "lambda_cm": 5000,
+  "views": 32,
+  "sigma": 8,
+  "margin_threshold": 1,
+  "shuffle": false
+}
