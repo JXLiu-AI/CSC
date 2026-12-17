@@ -1,9 +1,10 @@
 """Fetch only the pinned upstream files needed to evaluate CSC."""
+
 import hashlib
 import io
-from pathlib import Path
 import urllib.request
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TTC = ROOT / "external" / "ttc"

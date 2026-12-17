@@ -1,11 +1,12 @@
 """Optional regression for the exact CUDA environment, not a benchmark."""
+
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from csc.dependencies import ROOT
 

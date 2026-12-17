@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this implementation, please cite the KDD 2027 paper."
+title: "CSC: Cauchy-Schwarz Consistency for Test-Time Robustness in Vision-Language Models"
+type: software
+repository-code: "https://github.com/JXLiu-AI/CSC"
+authors:
+  - family-names: Liu
+    given-names: Jiaxiang
+  - family-names: Du
+    given-names: Jiawei
+  - family-names: Shao
+    given-names: Feifei
+  - family-names: Liu
+    given-names: Xiao
+  - family-names: Yang
+    given-names: Qingyuan
+  - family-names: Cai
+    given-names: Jiang
+  - family-names: Xu
+    given-names: Mingkun
+preferred-citation:
+  type: conference-paper
+  title: "Cauchy-Schwarz Consistency for Test-Time Robustness in Vision-Language Models"
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining V.1"
+  doi: 10.1145/3862868.3871224
+  year: 2027
+  authors:
+    - family-names: Liu
+      given-names: Jiaxiang
+    - family-names: Du
+      given-names: Jiawei
+    - family-names: Shao
+      given-names: Feifei
+    - family-names: Liu
+      given-names: Xiao
+    - family-names: Yang
+      given-names: Qingyuan
+    - family-names: Cai
+      given-names: Jiang
+    - family-names: Xu
+      given-names: Mingkun

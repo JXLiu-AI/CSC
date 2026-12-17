@@ -1,4 +1,5 @@
 """Evaluate the frozen ViT-B/32 protocol. A fresh invocation resets all RNGs."""
+
 import argparse
 import hashlib
 import json
@@ -13,8 +14,9 @@ import torch
 import torchvision
 from tqdm import tqdm
 
-from .dependencies import CLIP_SHA, REVISION, ROOT, TTC, digest, verify
+from .config import REFERENCE_PATH, load_config
 from .defense import CSC
+from .dependencies import CLIP_SHA, REVISION, ROOT, TTC, digest, verify
 
 
 def load_backend():
@@ -220,12 +222,12 @@ def main():
     parser.add_argument(
         "--checkpoint", type=Path, default=Path.home() / ".cache/clip/ViT-B-32.pt"
     )
-    parser.add_argument("--config", type=Path, default=ROOT / "configs/table1.json")
+    parser.add_argument("--config", type=Path, default=REFERENCE_PATH)
     parser.add_argument(
         "--limit-batches", type=int, help="Smoke test only, never a reproduction"
     )
     args = parser.parse_args()
-    cfg = SimpleNamespace(**json.loads(args.config.read_text()))
+    cfg = load_config(args.config)
     if args.limit_batches is not None and args.limit_batches < 1:
         parser.error("limit must be positive")
     args.data = args.data.resolve(strict=True)

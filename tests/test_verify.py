@@ -51,6 +51,7 @@ class TestVerification(unittest.TestCase):
 
     def test_archive_rejects_different_inputs(self):
         import shutil
+
         from csc.compare import compare
 
         self.run_check()
@@ -98,11 +99,19 @@ class TestVerification(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_check()
 
+    def test_modified_objective(self):
+        for key in ("warmup_steps", "sacu_temperature", "sharpen_temperature"):
+            with self.subTest(key=key):
+                self.meta["config"] = {**v.CONFIG, key: 1}
+                with self.assertRaisesRegex(ValueError, "non-reference"):
+                    self.run_check()
+
     def test_targets(self):
         self.assertEqual(set(v.TARGETS), set(v.SPLITS))
         self.assertEqual(len(v.TARGETS), 12)
         self.assertTrue(
             v.matches(
-                [sum(col) / 12 for col in zip(*v.TARGETS.values())], [61.88, 57.08]
+                [sum(col) / 12 for col in zip(*v.TARGETS.values(), strict=True)],
+                [61.88, 57.08],
             )
         )

@@ -1,10 +1,11 @@
 """Compare full runs to archived observations, independently of paper targets."""
+
 import argparse
 import json
 from pathlib import Path
 
-from .dependencies import ROOT
-from .verify import verify_run, read, require, TARGETS, matches
+from .archive import archived_run
+from .verify import TARGETS, matches, read, require, verify_run
 
 
 def compare(run, archive, name):
@@ -29,13 +30,16 @@ def compare(run, archive, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--archive", type=Path, default=ROOT / "evidence/rtx3090")
-    parser.add_argument("--datasets", nargs="+", choices=TARGETS, required=True)
+    parser.add_argument(
+        "--archive", type=Path, help="Override the built-in per-GPU archive"
+    )
+    parser.add_argument("--datasets", nargs="+", choices=TARGETS, default=list(TARGETS))
     args = parser.parse_args()
     passed = True
     for name in args.datasets:
-        run, archive = args.root / name, args.archive / name
+        run = args.root / name
         try:
+            archive = args.archive / name if args.archive else archived_run(name)
             require(
                 run.resolve() != archive.resolve(),
                 "cannot compare an archive to itself",

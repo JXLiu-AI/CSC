@@ -1,4 +1,5 @@
 """Diagnostic: replay a historical multi-dataset launch without reseeding."""
+
 import argparse
 import json
 from pathlib import Path
@@ -6,6 +7,7 @@ from types import SimpleNamespace
 
 import torch
 
+from .config import load_config
 from .dependencies import ROOT
 from .evaluate import evaluate, initialize, load_backend
 
@@ -35,7 +37,7 @@ def main():
     checkpoint = args.checkpoint.resolve(strict=True)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    cfg = SimpleNamespace(**json.loads((ROOT / "configs/table1.json").read_text()))
+    cfg = load_config()
     backend = load_backend()
     components = initialize(backend, cfg.seed, checkpoint)
     for name in args.datasets:

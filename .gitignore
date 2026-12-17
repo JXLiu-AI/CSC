@@ -14,4 +14,5 @@ data/
 runs/
 external/
 .pytest_cache/
+.ruff_cache/
 .cache/

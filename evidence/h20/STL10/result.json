@@ -1,0 +1,16 @@
+{
+  "seen": 8000,
+  "correct": {
+    "clean_mv": 7571,
+    "clean": 7572,
+    "robust_mv": 6067,
+    "robust": 7235
+  },
+  "inputs_sha256": "f24d287233b82ae69a75a49d4c334ef9c252862791ca4a760234026fbe6f3bb1",
+  "accuracy": {
+    "clean_mv": 94.6375,
+    "clean": 94.65,
+    "robust_mv": 75.8375,
+    "robust": 90.4375
+  }
+}

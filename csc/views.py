@@ -1,4 +1,5 @@
 """Batch-shared AugMix. Preserve the sequence of NumPy and CUDA RNG draws."""
+
 import numpy as np
 import torch
 import torchvision.transforms.functional as TF
@@ -109,7 +110,7 @@ def rtpt_make_views(x, nviews: int, sigma: float):
         return [x]
     views = []
 
-    for i in range(nviews):
+    for _ in range(nviews):
         view = augmix_one(x)
         if sigma > 0:
             view = view + (sigma / 255.0) * torch.randn_like(view)

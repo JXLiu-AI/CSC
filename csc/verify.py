@@ -1,11 +1,13 @@
 """Recompute CSC accuracies from complete, original-protocol evaluation logs."""
+
 import argparse
 import json
 import math
 import re
 from pathlib import Path
 
-from .dependencies import ROOT, REVISION, CLIP_SHA
+from .config import REFERENCE_PATH, normalize_config
+from .dependencies import CLIP_SHA, REVISION, ROOT
 
 
 def read(path):
@@ -13,7 +15,7 @@ def read(path):
 
 
 TARGETS = read(ROOT / "configs/targets.json")
-CONFIG = read(ROOT / "configs/table1.json")
+CONFIG = read(REFERENCE_PATH)
 SPLITS = read(ROOT / "configs/splits.json")
 METRICS = ("clean_mv", "clean", "robust_mv", "robust")
 
@@ -30,7 +32,7 @@ def verify_run(folder, name):
     require(meta["dataset"] == name, "wrong dataset")
     require(meta["limit_batches"] is None, "limited run")
     require(meta.get("sequence") is None, "continuous RNG stream, not a standalone run")
-    require(meta["config"] == CONFIG, "non-reference configuration")
+    require(normalize_config(meta["config"]) == CONFIG, "non-reference configuration")
     require(meta["expected"] == n, "wrong split")
     require(meta["prompts_sha256"] == split["prompts_sha256"], "wrong prompts")
     require(meta["ttc"] == REVISION, "wrong TTC version")

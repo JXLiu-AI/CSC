@@ -1,13 +1,15 @@
 """Validate split size and prompt order in a prepared data tree without downloading."""
+
 import argparse
 import hashlib
 import json
 import os
 from pathlib import Path
 from types import SimpleNamespace
+
 from .data import prepare
-from .evaluate import load_backend
 from .dependencies import ROOT, TTC
+from .evaluate import load_backend
 
 
 def inspect(backend, args, name):
